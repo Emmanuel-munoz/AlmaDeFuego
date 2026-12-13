@@ -2,6 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { quoteSchema, formatQuote } from "../src/features/quotes/quote.ts";
 import { whatsappUrl } from "../src/config/contact.ts";
+import { menus, estimateMenu, formatCop, menuInquiry } from "../src/features/quotes/menus.ts";
+test("cada menú calcula un importe por asistente y comparte sus momentos", () => {
+  assert.deepEqual(
+    menus.map((menu) => menu.courses.length),
+    [5, 6, 7, 8],
+  );
+  for (const menu of menus) {
+    for (const invalid of ["", "0", "-2", "1.5", "2e4", "99999999999999999"])
+      assert.equal(estimateMenu(menu, invalid), null);
+    const quote = estimateMenu(menu, "15");
+    assert.deepEqual(quote, { guests: 15, total: 15 * menu.pricePerGuest });
+    const message = menuInquiry(menu, quote);
+    assert.ok(message.includes(formatCop(quote.total)));
+    assert.ok(menu.courses.every((course) => message.includes(course)));
+  }
+});
 const quote = {
   name: "María Sol",
   phone: "+57 300 000 0000",

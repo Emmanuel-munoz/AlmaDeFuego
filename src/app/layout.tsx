@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Alma de Fuego",
     description: site.description,
-    ...(site.origin && { images: [new URL("/images/tabla-de-costillas.webp", site.origin).href] }),
+    ...(site.origin && {
+      images: [new URL("/images/tabla-de-chicharrones.webp", site.origin).href],
+    }),
   },
   twitter: { card: "summary_large_image", title: "Alma de Fuego", description: site.description },
 };

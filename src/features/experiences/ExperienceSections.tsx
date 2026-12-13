@@ -3,6 +3,7 @@ import { Eyebrow } from "@/shared/components/Eyebrow";
 import { Photo } from "@/shared/components/Photo";
 import { photos } from "@/content/media";
 import { moments, occasions } from "./content";
+import { CookingScenes } from "./CookingScenes";
 export function ExperienceSections() {
   return (
     <>
@@ -20,6 +21,9 @@ export function ExperienceSections() {
             <div className="moments-photo">
               <Photo photo={photos.bread} />
             </div>
+            <Link className="button filled" href="/contacto">
+              Explorar los cuatro menús
+            </Link>
           </div>
           <ol className="moments">
             {moments.map((moment, index) => (
@@ -34,6 +38,7 @@ export function ExperienceSections() {
           </ol>
         </div>
       </section>
+      <CookingScenes />
       <section className="section-space shell">
         <Eyebrow>Personaliza tu experiencia</Eyebrow>
         <h2>
@@ -44,12 +49,12 @@ export function ExperienceSections() {
             {
               title: "A tu gusto",
               text: "Elige los sabores que te gustan y construye con el equipo una secuencia propia.",
-              photo: photos.bread,
+              photo: photos.slicedCut,
               value: "personalizar",
             },
             {
               title: "Déjate sorprender",
-              text: "Confía en la creatividad de Sebastián para descubrir qué llega en cada momento.",
+              text: "Confía en la creatividad de Juan para descubrir qué llega en cada momento.",
               photo: photos.grill,
               value: "sorpresa",
             },

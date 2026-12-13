@@ -37,7 +37,7 @@ El derivado móvil `public/images/parrilla-movil.webp` conserva la altura origin
 
 Cada clip cuenta con una copia WebM VP9/Opus y otra MP4 H.264. Al elegir un video en la galería se abre el reproductor y se solicita la reproducción durante ese mismo gesto. La foto de choripanes en «La experiencia gastronómica» conserva su encuadre vertical completo.
 
-Los originales permanecen en `public/images/IMG_4117.jpeg`, `public/images/IMG_4124.jpeg` y `public/video/`. Las dos fotografías se sirven en WebP, orientadas según sus metadatos. Los siete videos se sirven desde `public/videos/` en MP4 H.264, con poster individual y reproducción voluntaria. La galería reúne únicamente el material entregado. La portada muestra únicamente la fotografía de chicharrón (tabla-de-costillas.webp) en móvil y escritorio. Los clips se reproducen en la galería.
+Los originales permanecen en `public/images/IMG_4117.jpeg`, `public/images/IMG_4124.jpeg` y `public/video/`. Las dos fotografías se sirven en WebP, orientadas según sus metadatos. Seis de los siete videos se sirven desde `public/videos/` en MP4 H.264, con poster individual y reproducción voluntaria. La galería reúne únicamente el material entregado. La portada muestra únicamente la fotografía de chicharrón (tabla-de-chicharrones.webp) en móvil y escritorio. El clip Cocina en vivo está retirado de la galería. Su archivo original se conserva.
 
 | Original                 | Derivado               |
 | ------------------------ | ---------------------- |
@@ -60,4 +60,19 @@ Las cuatro versiones WebP de la galería conservan las proporciones y la resoluc
 | 0816de5c-964d-41a6-bb8c-c48e9de8d3bf.jpeg | cortes-en-barril.webp       | 1200 × 1600 |
 | 300e6cc0-6a38-4303-bb0f-021419c0a96d.jpeg | equipo-en-servicio.webp     | 1600 × 900  |
 | 4a24c3e1-862b-4172-afa0-1db004051e7a.jpeg | encuentro-en-el-evento.webp | 1200 × 1600 |
-| 5bce506d-5af1-47ca-b4dd-d8669aed2e90.jpeg | tabla-de-costillas.webp     | 1600 × 900  |
+| 5bce506d-5af1-47ca-b4dd-d8669aed2e90.jpeg | tabla-de-chicharrones.webp  | 1600 × 900  |
+
+## Juan y el servicio
+
+El propietario identifica a Juan como la persona retratada y creador de Alma de Fuego. Los seis originales permanecen en las carpetas recibidas. Las fotos WebP conservan la proporción de la toma y se sirven con la orientación corregida. Para los DNG se usó la imagen procesada a resolución completa incluida en el archivo. IMG_4460 tiene extensión DNG y contenido JPEG/MPO.
+
+| Archivo recibido | Derivado                      | Ubicación principal             |
+| ---------------- | ----------------------------- | ------------------------------- |
+| IMG_4455.DNG     | juan-presenta-la-bandeja.webp | Nuestra esencia                 |
+| IMG_4456.DNG     | juan-junto-al-barril.webp     | Retrato del creador en Nosotros |
+| IMG_4460.DNG     | corte-recien-tajado.webp      | A tu gusto                      |
+| IMG_4448.MOV     | chorizos-al-fuego             | Del fuego a la tabla            |
+| IMG_4457.MOV     | textura-del-corte             | Del fuego a la tabla            |
+| IMG_4464.MOV     | salsa-sobre-la-tabla          | Del fuego a la tabla            |
+
+Cada escena conserva el encuadre vertical, el recorrido completo y el audio del archivo original. Se sirve con un póster WebP y versiones WebM y MP4. El reproductor inicia la escena al elegirla y dispone de controles nativos. Los seis recursos también se pueden abrir desde la galería.

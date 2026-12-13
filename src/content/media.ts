@@ -15,10 +15,25 @@ function clip(file: string, caption: string, alt: string): Video {
   };
 }
 export const photos = {
-  ribs: photo(
-    "tabla-de-costillas",
-    "Costillas para compartir",
-    "Costillas asadas y porcionadas sobre una tabla de madera",
+  founderServing: photo(
+    "juan-presenta-la-bandeja",
+    "Juan presenta los bocados",
+    "Juan, con gorra y delantal de Alma de Fuego, presenta una bandeja de bocados ensartados",
+  ),
+  founderPortrait: photo(
+    "juan-junto-al-barril",
+    "Juan junto al barril",
+    "Juan sostiene una bandeja de bocados junto al barril durante el servicio",
+  ),
+  slicedCut: photo(
+    "corte-recien-tajado",
+    "El corte recién tajado",
+    "Tajadas de carne sobre la tabla, con el centro rosado y la corteza dorada",
+  ),
+  porkBelly: photo(
+    "tabla-de-chicharrones",
+    "Chicharrones para compartir",
+    "Chicharrones porcionados sobre una tabla de madera",
   ),
   barrel: photo(
     "cortes-en-barril",
@@ -57,18 +72,39 @@ const cuts = clip(
   "Cortes sobre las brasas",
   "Los cortes se doran sobre una parrilla de carbón",
 );
+export const cookingScenes = [
+  clip(
+    "chorizos-al-fuego",
+    "Chorizos al fuego",
+    "La cámara se acerca a los chorizos que se doran sobre el fuego.",
+  ),
+  clip(
+    "textura-del-corte",
+    "El corte por dentro",
+    "Un primer plano recorre las tajadas y muestra el contraste entre el centro y la corteza.",
+  ),
+  clip(
+    "salsa-sobre-la-tabla",
+    "El último toque",
+    "Una mano vierte salsa sobre los bocados de carne dispuestos en una tabla redonda.",
+  ),
+];
 export const gallery: GalleryItem[] = [
   photos.bread,
   photos.tray,
-  photos.ribs,
+  photos.founderServing,
+  photos.porkBelly,
   cuts,
   photos.barrel,
-  clip("cocina-en-vivo", "Cocina en vivo", "El equipo trabaja junto a la parrilla"),
+  cookingScenes[0],
   clip("punto-del-corte", "El punto del corte", "Una pieza de carne se trincha junto a las brasas"),
   photos.team,
+  photos.founderPortrait,
   clip("copas-de-entrada", "Entradas en copa", "Presentación de las copas antes del servicio"),
   clip("hamburguesas-al-fuego", "Hamburguesas al fuego", "Hamburguesas cocinándose al aire libre"),
   photos.gathering,
+  photos.slicedCut,
+  cookingScenes[1],
   clip(
     "parrilla-al-aire-libre",
     "Parrilla al aire libre",
@@ -79,4 +115,5 @@ export const gallery: GalleryItem[] = [
     "Bocados y parrilla",
     "Una secuencia de bocados y carnes para compartir",
   ),
+  cookingScenes[2],
 ];

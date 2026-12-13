@@ -17,7 +17,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await expect(page.locator(".hero-photo")).toHaveAttribute("src", /tabla-de-costillas/);
+    await expect(page.locator(".hero-photo")).toHaveAttribute("src", /tabla-de-chicharrones/);
     await expect(page.getByRole("button", { name: "Imagen siguiente" })).toHaveCount(0);
     const nav = page.getByRole("navigation", { name: "Principal" });
     if (width <= 840) await page.getByRole("button", { name: "Abrir menú" }).click();
@@ -45,12 +45,21 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     await page.keyboard.press("Enter");
     await expect(page.getByText("Sí. Puedes proponer sabores", { exact: false })).toBeVisible();
     await page.getByRole("link", { name: "Diseñar mi experiencia" }).nth(1).click();
-    await expect(page.getByRole("heading", { name: "Próximamente" })).toBeVisible();
-    await expect(page.locator("form")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Contactar por WhatsApp" })).toHaveAttribute(
-      "href",
-      chat!,
-    );
+    await expect(page.getByRole("radio")).toHaveCount(4);
+    await page.getByRole("radio", { name: /El ritual del barril/ }).check();
+    await page.getByLabel("Número de asistentes").fill("12");
+    const messageLink = page.getByRole("link", { name: "Consultar por WhatsApp" });
+    const destination = new URL((await messageLink.getAttribute("href"))!);
+    expect(destination.pathname).toBe(new URL(chat!).pathname);
+    const message = destination.searchParams.get("text");
+    expect(message).toContain("El ritual del barril · 7 momentos");
+    expect(message).toContain("Asistentes: 12");
+    expect(message).toContain("$1.068.000 COP");
+    expect(message).toContain("Prefiero dejarme sorprender");
+    await page.getByLabel("Número de asistentes").fill("0");
+    await expect(messageLink).toHaveCount(0);
+    await page.getByRole("button", { name: "Añadir un asistente" }).click();
+    await expect(page.getByLabel("Número de asistentes")).toHaveValue("1");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -84,12 +93,13 @@ test("prepara, permite revisar y retira el resumen cuando cambian los datos", as
 });
 
 */
-test("los siete videos de galería se reproducen", async ({ page }) => {
+test("los nueve videos de galería se reproducen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const tiles = page.getByRole("button", { name: /^Reproducir: / });
-  await expect(tiles).toHaveCount(7);
-  for (let i = 0; i < 7; i++) {
+  await expect(tiles).toHaveCount(9);
+  await expect(page.getByRole("button", { name: "Reproducir: Cocina en vivo" })).toHaveCount(0);
+  for (let i = 0; i < 9; i++) {
     await tiles.nth(i).click();
     const video = page.getByRole("dialog").locator("video");
     await expect
@@ -100,13 +110,16 @@ test("los siete videos de galería se reproducen", async ({ page }) => {
   }
 });
 
-test("las cuatro fotos nuevas se pueden abrir a tamaño completo", async ({ page }) => {
+test("las fotografías de cocina y servicio se pueden ampliar", async ({ page }) => {
   await page.goto("/#galeria");
   for (const caption of [
-    "Costillas para compartir",
+    "Chicharrones para compartir",
     "Dentro del barril",
     "El equipo en acción",
     "Un encuentro en el evento",
+    "Juan presenta los bocados",
+    "Juan junto al barril",
+    "El corte recién tajado",
   ]) {
     await page.getByRole("button", { name: "Ampliar: " + caption }).click();
     const photo = page.getByRole("dialog").getByRole("img");
@@ -119,4 +132,21 @@ test("las cuatro fotos nuevas se pueden abrir a tamaño completo", async ({ page
       .toBe(true);
     await page.keyboard.press("Escape");
   }
+});
+
+test("las escenas se eligen y reproducen dentro de Experiencias", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const film = page.locator("#scene-player");
+  expect(await film.evaluate((el) => el instanceof HTMLVideoElement && el.paused)).toBe(true);
+  for (const name of ["Chorizos al fuego", "El corte por dentro", "El último toque"]) {
+    const button = page.getByRole("button", { name: "Ver escena: " + name });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(film).toHaveAttribute("aria-label", name);
+    await expect
+      .poll(() => film.evaluate((el) => el instanceof HTMLVideoElement && el.currentTime))
+      .toBeGreaterThan(0);
+  }
+  await expect(page.locator("#nosotros h2")).toContainText("Juan, el creador");
 });

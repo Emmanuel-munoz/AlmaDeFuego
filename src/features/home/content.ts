@@ -22,12 +22,12 @@ export const questions = [
   {
     question: "¿Cómo puedo solicitar una cotización?",
     answer:
-      "Selecciona «Contacto» para conversar por WhatsApp. Cuéntanos la fecha, el lugar y el número aproximado de invitados para empezar.",
+      "En «Cotiza tu evento» puedes elegir un menú de muestra y ajustar el número de asistentes. Verás un total estimado y podrás compartir tu selección con Juan por WhatsApp para confirmar los detalles.",
   },
   {
     question: "¿Puedo dejarme sorprender por las preparaciones?",
     answer:
-      "Sí. Puedes confiar la elección a Sebastián y contarle los gustos de tus invitados para orientar la propuesta.",
+      "Sí. Puedes confiar la elección a Juan y contarle los gustos de tus invitados para orientar la propuesta.",
   },
 ];
 export const testimonials: { quote: string; author: string }[] = [];

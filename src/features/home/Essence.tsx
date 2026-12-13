@@ -5,8 +5,8 @@ export function Essence() {
   return (
     <section id="esencia" className="essence section-space">
       <div className="shell essence-grid">
-        <div className="essence-image">
-          <Photo photo={photos.tray} />
+        <div className="essence-image service-portrait">
+          <Photo photo={photos.founderServing} />
         </div>
         <div className="essence-copy">
           <Eyebrow>Nuestra esencia</Eyebrow>
@@ -24,7 +24,7 @@ export function Essence() {
             habla de tus gustos y de las personas que te acompañan.
           </p>
           <a className="text-link" href="#nosotros">
-            Conoce a Sebastián
+            Conoce a Juan
           </a>
         </div>
       </div>

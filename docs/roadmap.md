@@ -5,8 +5,8 @@
 - Portada narrativa, navegación responsiva y ruta de cotización.
 - Secuencia configurable de momentos, dos preferencias y propuestas de ocasiones.
 - Galería ampliable, preguntas frecuentes y sección de testimonios condicionada a contenido real.
-- «Contacto» abre WhatsApp. La ruta de cotización muestra «Próximamente» mientras se definen los campos. Para reactivarla, restaura los imports y la página comentados en `src/app/(public)/contacto/page.tsx` y su prueba de navegador.
-- Seis fotografías y siete videos propios en la galería. La portada usa una sola imagen de chicharrón en todos los tamaños.
+- «Contacto» abre WhatsApp. «Cotiza tu evento» permite explorar cuatro menús de muestra y calcular una estimación por asistente. El formulario anterior permanece comentado.
+- Nueve fotografías y nueve videos en la galería. «Del fuego a la tabla» presenta tres escenas reproducibles dentro de Experiencias. Un retrato de servicio presenta a Juan como creador de Alma de Fuego.
 
 ## Verificación local
 
@@ -14,8 +14,10 @@ La compilación de producción, el tipado, ESLint, Prettier y las 10 pruebas aut
 
 ## Pendiente de contenido o confirmación
 
+- Juan debe aprobar las preparaciones y los precios por persona antes de ofrecerlos como menús definitivos.
+
 - Archivo original del logotipo o versión vectorial oficial. El monograma actual es una reproducción provisional de la referencia facilitada.
-- Retrato autorizado de Sebastián, trayectoria y datos de otros integrantes.
+- Trayectoria de Juan y datos de otros integrantes.
 - Aprobación de las ocasiones propuestas, testimonios reales y textos legales.
 - Dominio de publicación.
 - Condiciones comerciales y cobertura geográfica para SEO local.

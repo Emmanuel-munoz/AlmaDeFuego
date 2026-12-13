@@ -1,6 +1,6 @@
 # Desarrollo de Alma de Fuego
 
-Alma de Fuego lleva experiencias gastronómicas personalizadas de parrilla y barril al lugar de eventos privados. Sebastián lidera las preparaciones. Cada experiencia tiene la cantidad de momentos acordada con el cliente.
+Alma de Fuego lleva experiencias gastronómicas personalizadas de parrilla y barril al lugar de eventos privados. Juan lidera las preparaciones. Cada experiencia tiene la cantidad de momentos acordada con el cliente.
 
 ## Código y arquitectura
 
@@ -20,3 +20,13 @@ Alma de Fuego lleva experiencias gastronómicas personalizadas de parrilla y bar
 ## Verificación
 
 Revisa cambios previos del usuario antes de editar. Ejecuta Prettier, lint, tipado, pruebas unitarias y compilación. Para cambios de interfaz ejecuta las pruebas de navegador sobre el build y revisa el encuadre en móvil y escritorio. Actualiza la documentación de decisiones, diseño y roadmap según el alcance. Reporta las comprobaciones ejecutadas y los límites observados.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

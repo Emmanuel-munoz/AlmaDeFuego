@@ -4,7 +4,7 @@ export const site = {
   slogan:
     "Llevamos una deliciosa experiencia de parrilla y barril a tu evento especial. Una parrillada creada con alma y amor.",
   description:
-    "Experiencias gastronómicas de parrilla y barril para eventos privados. Diseña junto a Sebastián una celebración que se disfruta momento a momento.",
+    "Experiencias gastronómicas de parrilla y barril para eventos privados. Diseña junto a Juan una celebración que se disfruta momento a momento.",
   navigation: [
     { label: "Inicio", href: "/#inicio" },
     { label: "Experiencias", href: "/#experiencias" },

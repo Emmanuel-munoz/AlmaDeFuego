@@ -3,10 +3,10 @@ import { Eyebrow } from "@/shared/components/Eyebrow";
 // import { QuoteForm } from "@/features/quotes/QuoteForm";
 // import { ContactLinks } from "@/shared/components/ContactLinks";
 // import { preferences } from "@/features/quotes/quote";
-import { inquiryUrl } from "@/config/contact";
+import { MenuEstimator } from "@/features/quotes/MenuEstimator";
 import { site } from "@/config/site";
 const description =
-  "El formulario de cotización estará disponible próximamente. Consulta por tu evento en WhatsApp.";
+  "Explora cuatro propuestas de parrilla y barril por momentos. Calcula un valor ilustrativo por asistentes y consulta los detalles con Juan.";
 export const metadata: Metadata = {
   title: "Cotiza tu evento",
   alternates: site.origin ? { canonical: "/contacto" } : undefined,
@@ -20,18 +20,30 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "Cotiza tu evento | Alma de Fuego", description },
 };
-export default function Contact() {
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Promise<{ preferencia?: string | string[] }>;
+}) {
+  const { preferencia } = await searchParams;
+  const preference =
+    preferencia === "personalizar"
+      ? "Quiero personalizar las preparaciones"
+      : preferencia === "sorpresa"
+        ? "Prefiero dejarme sorprender"
+        : undefined;
   return (
-    <section className="shell coming-soon">
-      <Eyebrow>Cotiza tu evento</Eyebrow>
-      <h1>Próximamente</h1>
-      <p>
-        Estamos preparando el formulario de cotización. Mientras tanto, cuéntanos por WhatsApp qué
-        tienes en mente para tu evento.
+    <section className="shell menu-page">
+      <Eyebrow>Menús por momentos</Eyebrow>
+      <h1>
+        ¿Qué ponemos <em>al fuego?</em>
+      </h1>
+      <p className="menu-intro">
+        Explora cuatro menús de muestra, desde la entrada hasta el postre. Cada menú tiene un valor
+        ilustrativo por persona. Para estimar tu evento, multiplicamos ese valor por el número de
+        asistentes.
       </p>
-      <a className="button filled" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-        Contactar por WhatsApp
-      </a>
+      <MenuEstimator preference={preference} />
     </section>
   );
 }

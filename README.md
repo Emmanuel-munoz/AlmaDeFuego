@@ -1,6 +1,6 @@
 # Alma de Fuego
 
-Sitio de catering de parrilla y barril para eventos privados. Permite explorar los momentos gastronómicos, conocer al equipo y consultar por WhatsApp. La ruta de cotización muestra «Próximamente» hasta confirmar los campos del formulario.
+Sitio de catering de parrilla y barril para eventos privados. Permite explorar los momentos gastronómicos, conocer al equipo y consultar por WhatsApp. La ruta de cotización calcula una estimación por asistente y prepara un mensaje editable con la selección. Las propuestas y tarifas ilustrativas están en `src/features/quotes/menus.ts`.
 
 ## Puesta en marcha
 

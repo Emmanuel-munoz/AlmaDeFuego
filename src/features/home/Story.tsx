@@ -9,22 +9,26 @@ export function Story() {
   return (
     <>
       <section className="section-space shell story-grid" id="nosotros">
-        <div>
+        <figure className="founder-portrait">
+          <Photo photo={photos.founderPortrait} />
+          <figcaption>Juan, durante el servicio</figcaption>
+        </figure>
+        <div className="founder-story">
           <Eyebrow>El alma detrás del fuego</Eyebrow>
           <h2>
-            Detrás de cada brasa, <em>hay una historia.</em>
+            Juan, el creador de <em>Alma de Fuego.</em>
           </h2>
-          <div className="team-photo">
-            <Photo photo={photos.team} />
-          </div>
-        </div>
-        <div className="author-copy">
-          <h3>Sebastián</h3>
           <p>
-            Sebastián lidera las preparaciones de Alma de Fuego. Su creatividad toma forma en la
-            parrilla y el barril, tanto al dar vida a los sabores que eliges como al diseñar un
-            plato que descubres por primera vez.
+            Juan creó Alma de Fuego para llevar la cocina de parrilla y barril al lugar donde te
+            reúnes con los tuyos. Aquí lo ves junto al barril, con una bandeja lista para compartir.
           </p>
+          <p>
+            Con él puedes elegir los sabores de tu evento o dejar en sus manos la secuencia de
+            platos que llegará a tu mesa.
+          </p>
+          <Link className="text-link" href="/contacto">
+            Explorar los menús
+          </Link>
         </div>
       </section>
       <section className="process section-space">

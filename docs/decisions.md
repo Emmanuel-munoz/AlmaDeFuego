@@ -19,3 +19,7 @@ Se eligieron controles HTML nativos para el acordeón y el diálogo. La galería
 ## Dependencias
 
 Se consultaron las guías oficiales de instalación de [Next.js](https://nextjs.org/docs/app/getting-started/installation), [Tailwind CSS](https://tailwindcss.com/docs/installation/framework-guides/nextjs) y [Motion](https://motion.dev/docs/react-installation). El archivo de bloqueo registra las versiones instaladas. Playwright es una dependencia de desarrollo para probar navegación, accesibilidad de teclado y resoluciones de referencia.
+
+## Menús de muestra y estimación
+
+Cada menú define en `src/features/quotes/menus.ts` el recorrido de platos y un precio ilustrativo por persona en COP. El total multiplica ese precio por la cantidad entera de asistentes. Juan confirma por WhatsApp la disponibilidad, los platos y el importe final. Se conserva el formulario anterior comentado para una futura revisión. Los ingredientes regionales inspiraron propuestas originales de parrilla y barril. [Referencia gastronómica de Colombia Travel](https://colombia.travel/es/blog/revista-colombia-co/pais-de-regiones)

@@ -9,7 +9,7 @@ export function Hero() {
     <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="hero-media">
         <Image
-          src={photos.ribs.src}
+          src={photos.porkBelly.src}
           alt="Chicharrón servido sobre una tabla de madera"
           className="hero-photo"
           fill
