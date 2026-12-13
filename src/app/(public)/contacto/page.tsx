@@ -4,6 +4,7 @@ import { Eyebrow } from "@/shared/components/Eyebrow";
 // import { ContactLinks } from "@/shared/components/ContactLinks";
 // import { preferences } from "@/features/quotes/quote";
 import { MenuEstimator } from "@/features/quotes/MenuEstimator";
+import { menus } from "@/features/quotes/menus";
 import { site } from "@/config/site";
 const description =
   "Explora cuatro propuestas de parrilla y barril por momentos. Calcula un valor ilustrativo por asistentes y consulta los detalles con Juan.";
@@ -23,15 +24,10 @@ export const metadata: Metadata = {
 export default async function Contact({
   searchParams,
 }: {
-  searchParams: Promise<{ preferencia?: string | string[] }>;
+  searchParams: Promise<{ menu?: string | string[] }>;
 }) {
-  const { preferencia } = await searchParams;
-  const preference =
-    preferencia === "personalizar"
-      ? "Quiero personalizar las preparaciones"
-      : preferencia === "sorpresa"
-        ? "Prefiero dejarme sorprender"
-        : undefined;
+  const { menu } = await searchParams;
+  const initialMenu = menus.find((item) => item.id === menu) ?? menus[0];
   return (
     <section className="shell menu-page">
       <Eyebrow>Menús por momentos</Eyebrow>
@@ -43,7 +39,7 @@ export default async function Contact({
         ilustrativo por persona. Para estimar tu evento, multiplicamos ese valor por el número de
         asistentes.
       </p>
-      <MenuEstimator preference={preference} />
+      <MenuEstimator key={initialMenu.id} initialMenuId={initialMenu.id} />
     </section>
   );
 }

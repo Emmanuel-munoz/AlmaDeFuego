@@ -4,12 +4,12 @@ import { MessageCircle, Minus, Plus } from "lucide-react";
 import { whatsappNumber, whatsappUrl } from "@/config/contact";
 import { menus, estimateMenu, formatCop, menuInquiry } from "./menus";
 
-export function MenuEstimator({ preference }: { preference?: string }) {
-  const [menuId, setMenuId] = useState(menus[0].id);
+export function MenuEstimator({ initialMenuId }: { initialMenuId: string }) {
+  const [menuId, setMenuId] = useState(initialMenuId);
   const [quantity, setQuantity] = useState("10");
   const menu = menus.find((item) => item.id === menuId) ?? menus[0];
   const estimate = estimateMenu(menu, quantity);
-  const link = estimate && whatsappUrl(whatsappNumber, menuInquiry(menu, estimate, preference));
+  const link = estimate && whatsappUrl(whatsappNumber, menuInquiry(menu, estimate));
   return (
     <>
       <fieldset className="menu-options">
@@ -49,7 +49,6 @@ export function MenuEstimator({ preference }: { preference?: string }) {
         </section>
         <aside className="menu-estimate">
           <h2>Tu estimación</h2>
-          {preference && <p>{preference}</p>}
           <label htmlFor="guest-count">Número de asistentes</label>
           <div className="guest-stepper">
             <button

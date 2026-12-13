@@ -27,7 +27,7 @@ export const occasions = [
 ];
 export const steps = [
   "Cuéntanos sobre tu evento",
-  "Diseñamos juntos la experiencia",
+  "Eliges un menú para tus invitados",
   "Acordamos los detalles",
   "Llevamos el fuego hasta tu celebración",
   "Disfrutas cada momento",

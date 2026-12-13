@@ -2,14 +2,14 @@
 
 ## Rutas
 
-El layout raíz declara idioma y metadatos de marca. El grupo `(public)` comparte header, salto al contenido y footer. La portada compone las secciones. `/contacto` interpreta la preferencia opcional de la URL y pasa un valor permitido al formulario. Un futuro grupo administrativo puede tener su propio layout y controles de acceso.
+El layout raíz declara idioma y metadatos de marca. El grupo `(public)` comparte header, salto al contenido y footer. La portada compone las secciones. `/contacto` valida el parámetro opcional de menú y abre el cotizador con la propuesta seleccionada. Un futuro grupo administrativo puede tener su propio layout y controles de acceso.
 
 ## Responsabilidades
 
 | Ubicación                          | Responsabilidad                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------ |
 | `features/home`                    | Portada, esencia, relato humano, proceso y preguntas frecuentes                |
-| `features/experiences`             | Momentos configurables, ocasiones propuestas y preferencias comerciales        |
+| `features/experiences`             | Momentos configurables, ocasiones propuestas y menús destacados                |
 | `features/gallery`                 | Cuadrícula, selección y diálogo ampliado                                       |
 | `features/quotes`                  | Validación Zod, revisión del resumen y composición del mensaje                 |
 | `shared/components`                | Marca, navegación, imágenes y patrones visuales repetidos                      |
@@ -22,4 +22,4 @@ Las rutas componen funcionalidades. Las funcionalidades consumen datos y element
 
 ## Datos del visitante
 
-Los campos se validan localmente. El visitante revisa el texto antes de copiarlo o abrir WhatsApp. Modificar un campo descarta el resumen anterior. El servidor recibe únicamente la preferencia comercial cuando se llega desde la portada. Los demás campos permanecen en el navegador hasta que el visitante los comparte.
+Los campos se validan localmente. El visitante revisa el texto antes de copiarlo o abrir WhatsApp. Modificar un campo descarta el resumen anterior. El enlace desde un menú destacado incluye su identificador. Los demás campos permanecen en el navegador hasta que el visitante los comparte.

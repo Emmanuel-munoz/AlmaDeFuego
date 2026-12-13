@@ -69,7 +69,9 @@ export function CookingScenes() {
           >
             <VideoSources mp4={scene.src} />
           </video>
-          <figcaption id="scene-description">{scene.alt}</figcaption>
+          <figcaption id="scene-description" className="sr-only">
+            {scene.alt}
+          </figcaption>
           {notice && (
             <p role="status">
               {notice}{" "}

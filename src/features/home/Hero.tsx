@@ -34,7 +34,7 @@ export function Hero() {
         <div className="hero-actions">
           <Link className="button filled" href="/contacto">
             <UtensilsCrossed size={17} />
-            Diseña tu experiencia
+            Explorar los menús
           </Link>
           <a className="essence-link" href="#esencia">
             <span className="play-ring">

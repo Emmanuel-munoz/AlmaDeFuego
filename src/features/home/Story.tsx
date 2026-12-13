@@ -23,8 +23,8 @@ export function Story() {
             reúnes con los tuyos. Aquí lo ves junto al barril, con una bandeja lista para compartir.
           </p>
           <p>
-            Con él puedes elegir los sabores de tu evento o dejar en sus manos la secuencia de
-            platos que llegará a tu mesa.
+            En sus menús, cada preparación tiene su turno: primero llegan los bocados de entrada,
+            luego los platos de la parrilla y, al final, el postre.
           </p>
           <Link className="text-link" href="/contacto">
             Explorar los menús

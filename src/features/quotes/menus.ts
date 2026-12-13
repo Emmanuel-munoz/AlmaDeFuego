@@ -78,17 +78,12 @@ export function estimateMenu(menu: TastingMenu, input: string) {
   if (guests < 1 || !Number.isSafeInteger(total)) return null;
   return { guests, total };
 }
-export function menuInquiry(
-  menu: TastingMenu,
-  estimate: { guests: number; total: number },
-  preference?: string,
-) {
+export function menuInquiry(menu: TastingMenu, estimate: { guests: number; total: number }) {
   return [
     "¡Hola, Juan! 🔥 Ya imaginé mi mesa alrededor de sus brasas. Quisiera confirmar esta propuesta para mi evento:",
     `Menú: ${menu.name} · ${menu.courses.length} momentos`,
     ...menu.courses.map((course, i) => `${i + 1}. ${course}`),
     `Asistentes: ${estimate.guests}`,
-    preference && `Preferencia: ${preference}`,
     `Valor ilustrativo por persona: ${formatCop(menu.pricePerGuest)}`,
     `Total estimado: ${formatCop(estimate.total)}`,
     "¿Me confirman las preparaciones, la disponibilidad y el precio final?",

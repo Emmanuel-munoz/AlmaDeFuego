@@ -4,6 +4,7 @@ import { Photo } from "@/shared/components/Photo";
 import { photos } from "@/content/media";
 import { moments, occasions } from "./content";
 import { CookingScenes } from "./CookingScenes";
+import { menus } from "@/features/quotes/menus";
 export function ExperienceSections() {
   return (
     <>
@@ -15,8 +16,8 @@ export function ExperienceSections() {
               Una experiencia que se disfruta <em>momento a momento.</em>
             </h2>
             <p>
-              Así podría recorrer tu mesa una experiencia de Alma de Fuego. Tú y el equipo acuerdan
-              cuántos momentos habrá y qué se sirve en cada uno.
+              Cada menú propone un recorrido desde la entrada hasta el postre. Estos son algunos de
+              los momentos que llegan a la mesa.
             </p>
             <div className="moments-photo">
               <Photo photo={photos.bread} />
@@ -40,42 +41,37 @@ export function ExperienceSections() {
       </section>
       <CookingScenes />
       <section className="section-space shell">
-        <Eyebrow>Personaliza tu experiencia</Eyebrow>
+        <Eyebrow>Menús de muestra</Eyebrow>
         <h2>
-          Dos caminos <em>hacia tu mesa.</em>
+          Dos menús para <em>abrir el apetito.</em>
         </h2>
         <div className="choices">
-          {[
-            {
-              title: "A tu gusto",
-              text: "Elige los sabores que te gustan y construye con el equipo una secuencia propia.",
-              photo: photos.slicedCut,
-              value: "personalizar",
-            },
-            {
-              title: "Déjate sorprender",
-              text: "Confía en la creatividad de Juan para descubrir qué llega en cada momento.",
-              photo: photos.grill,
-              value: "sorpresa",
-            },
-          ].map((item) => (
-            <article key={item.value}>
-              <Photo photo={item.photo} />
-              <div className="choice-copy">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <Link className="text-link" href={`/contacto?preferencia=${item.value}`}>
-                  Diseñar mi experiencia
-                </Link>
-              </div>
-            </article>
-          ))}
+          {menus
+            .filter((menu) => menu.id === "patio" || menu.id === "barril")
+            .map((menu) => (
+              <article key={menu.id}>
+                <Photo photo={menu.id === "patio" ? photos.slicedCut : photos.barrel} />
+                <div className="choice-copy">
+                  <h3>{menu.name}</h3>
+                  <p>
+                    {menu.courses.length} momentos. {menu.description}
+                  </p>
+                  <Link
+                    className="text-link"
+                    href={`/contacto?menu=${menu.id}`}
+                    aria-label={`Ver menú y estimar precio: ${menu.name}`}
+                  >
+                    Ver menú y estimar precio
+                  </Link>
+                </div>
+              </article>
+            ))}
         </div>
         <div className="occasions">
           <div>
             <Eyebrow>Eventos y ocasiones</Eyebrow>
             <h3>¿Qué vas a celebrar?</h3>
-            <p>Algunas ideas para empezar a diseñar tu encuentro.</p>
+            <p>Ocasiones para reunir a los tuyos alrededor de la parrilla.</p>
           </div>
           <ul>
             {occasions.map((item) => (

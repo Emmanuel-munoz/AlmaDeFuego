@@ -1178,11 +1178,6 @@ footer .contact-links a:hover {
   object-fit: contain;
   background: var(--ink);
 }
-.scene-figure figcaption {
-  font-size: 0.9rem;
-  margin-top: 0.65rem;
-  color: var(--muted);
-}
 @media (max-width: 650px) {
   .scene-layout {
     grid-template-columns: minmax(0, 1fr);

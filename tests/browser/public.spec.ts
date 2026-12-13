@@ -40,13 +40,15 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(tile).toBeFocused();
-    const question = page.getByText("¿Puedo personalizar los platos?", { exact: true });
+    const question = page.getByText("¿Qué incluye cada menú?", { exact: true });
     await question.focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByText("Sí. Puedes proponer sabores", { exact: false })).toBeVisible();
-    await page.getByRole("link", { name: "Diseñar mi experiencia" }).nth(1).click();
+    await expect(page.getByText("En cada menú encontrarás", { exact: false })).toBeVisible();
+    await page
+      .getByRole("link", { name: "Ver menú y estimar precio: El ritual del barril" })
+      .click();
     await expect(page.getByRole("radio")).toHaveCount(4);
-    await page.getByRole("radio", { name: /El ritual del barril/ }).check();
+    await expect(page.getByRole("radio", { name: /El ritual del barril/ })).toBeChecked();
     await page.getByLabel("Número de asistentes").fill("12");
     const messageLink = page.getByRole("link", { name: "Consultar por WhatsApp" });
     const destination = new URL((await messageLink.getAttribute("href"))!);
@@ -55,7 +57,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     expect(message).toContain("El ritual del barril · 7 momentos");
     expect(message).toContain("Asistentes: 12");
     expect(message).toContain("$1.068.000 COP");
-    expect(message).toContain("Prefiero dejarme sorprender");
+    expect(message).not.toContain("Preferencia:");
     await page.getByLabel("Número de asistentes").fill("0");
     await expect(messageLink).toHaveCount(0);
     await page.getByRole("button", { name: "Añadir un asistente" }).click();

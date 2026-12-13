@@ -2,17 +2,17 @@ export const questions = [
   {
     question: "¿Cómo funciona la experiencia de Alma de Fuego?",
     answer:
-      "Conversamos sobre tu celebración y acordamos una secuencia de preparaciones. El equipo cocina en el lugar del evento y sirve cada momento a su tiempo.",
+      "Eliges un menú por momentos y consultas los detalles con Juan. El equipo cocina en el lugar del evento y sirve cada preparación a su tiempo.",
   },
   {
-    question: "¿Puedo personalizar los platos?",
+    question: "¿Qué incluye cada menú?",
     answer:
-      "Sí. Puedes proponer sabores y construir las preparaciones junto al equipo según tus preferencias.",
+      "En cada menú encontrarás la lista de platos en el orden en que se sirven, desde la entrada hasta el postre, y un valor de referencia por persona.",
   },
   {
     question: "¿Cuántos momentos gastronómicos puede tener mi evento?",
     answer:
-      "La cantidad de momentos y las preparaciones se acuerdan contigo al diseñar la experiencia.",
+      "Depende del menú que elijas. Puedes ver el número de momentos y las preparaciones de cada propuesta antes de cotizar.",
   },
   {
     question: "¿Se desplazan hasta el lugar del evento?",
@@ -25,9 +25,9 @@ export const questions = [
       "En «Cotiza tu evento» puedes elegir un menú de muestra y ajustar el número de asistentes. Verás un total estimado y podrás compartir tu selección con Juan por WhatsApp para confirmar los detalles.",
   },
   {
-    question: "¿Puedo dejarme sorprender por las preparaciones?",
+    question: "¿Cómo confirmo las preparaciones para mi evento?",
     answer:
-      "Sí. Puedes confiar la elección a Juan y contarle los gustos de tus invitados para orientar la propuesta.",
+      "Comparte el menú que elegiste con Juan por WhatsApp. Él te confirmará qué preparaciones están disponibles para la fecha de tu evento.",
   },
 ];
 export const testimonials: { quote: string; author: string }[] = [];
